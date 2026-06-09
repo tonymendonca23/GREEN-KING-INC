@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-eco-green: #16a34a;
+  --color-eco-green-dark: #15803d;
+  --color-eco-green-light: #dcfce7;
+  --color-brand-orange: #f97316; /* High-contrast CTA inspired by references */
+  --color-brand-orange-dark: #ea580c;
+  --color-deep-slate: #064e3b; /* Shifted to a very dark forest green for better brand alignment */
+  --color-deep-slate-light: #166534;
+  --color-pure-white: #ffffff;
+  --color-clean-gray: #f8fafc;
+  
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-heading: 'Outfit', system-ui, sans-serif;
+}
+
+@layer utilities {
+  .luxury-glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+  }
+
+  .magnetic-element {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .magnetic-element:hover {
+    transform: scale(1.03) translateY(-3px);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: float 6s ease-in-out 3s infinite;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Organic Blob Shapes */
+  .blob-shape {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: morph 8s ease-in-out infinite;
+  }
+
+  @keyframes morph {
+    0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+    34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+    67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-clean-gray text-slate-800 font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold text-deep-slate tracking-tight;
+  }
+  /* Improve accessibility focus states */
+  *:focus-visible {
+    @apply outline-none ring-4 ring-brand-orange ring-offset-2 ring-offset-white;
+  }
+}

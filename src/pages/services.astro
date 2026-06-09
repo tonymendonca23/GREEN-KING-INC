@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const subServices = [
+  {
+    title: "Upholstery & Mattress Cleaning",
+    description: "Deep steam extraction specifically designed to combat Guyana's humidity. We remove allergens, dust mites, and odors from all fabric types, prolonging the life of your premium furniture.",
+    image: "/Upholstery_MattressCleaning.jpg",
+    color: "eco-green"
+  },
+  {
+    title: "Commercial Laundromat",
+    description: "High-capacity, reliable wash and fold services tailored for the hospitality sector, expatriate workforce, and busy professionals needing international-standard garment care.",
+    image: "/fearimage.jpg",
+    color: "blue-500"
+  },
+  {
+    title: "Post-Construction Cleanup",
+    description: "Perfect for Guyana's real estate boom. We handle heavy-duty debris removal and deep sanitization to make newly built or renovated spaces immediately ready for occupancy.",
+    image: "/Post-Construction Cleanup.jpg",
+    color: "brand-orange"
+  },
+  {
+    title: "Vehicle Interior Detailing",
+    description: "Comprehensive interior steam cleaning for personal and commercial fleets. We eliminate tough tropical stains, dust, and odors, restoring your vehicle's fresh scent.",
+    image: "/Vehicle-Interior-Detailing.jpg",
+    color: "eco-green"
+  },
+  {
+    title: "Outdoor Maintenance",
+    description: "Resilient solutions for tropical weather. High-pressure washing, yard structural maintenance, and general exterior care to protect your property's curb appeal and structural longevity.",
+    image: "/Outdoor-Maintenance.jpg",
+    color: "blue-500"
+  },
+  {
+    title: "Mold & Sanitation Treatment",
+    description: "Essential for our humid climate. Specialized, eco-friendly chemical treatments designed to safely eliminate mold spores and fully sanitize vulnerable residential and commercial spaces.",
+    image: "/Mold-Sanitation-Treatment.jpg",
+    color: "brand-orange"
+  }
+];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Booking & Assessment",
+    desc: "Request a quote online or via WhatsApp. We evaluate your needs and provide a transparent, upfront estimate."
+  },
+  {
+    step: "02",
+    title: "Execution & Care",
+    desc: "Our trained professionals arrive on time, utilizing eco-friendly technology and robust structural methods."
+  },
+  {
+    step: "03",
+    title: "Quality Inspection",
+    desc: "Every job undergoes a rigorous final check to guarantee absolute pristine condition and client satisfaction."
+  }
+];
+---
+
+<Layout title="Our Services | SS Green King Inc" description="Explore our premium steam cleaning, laundromat, and construction maintenance services in Guyana.">
+  
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 bg-deep-slate text-white overflow-hidden rounded-b-[3rem] lg:mx-6 shadow-2xl">
+    <div class="absolute inset-0 z-0">
+      <img src="/heroimage.jpg" alt="Services Background" class="w-full h-full object-cover opacity-20 mix-blend-overlay" loading="eager" />
+      <div class="absolute inset-0 bg-gradient-to-b from-deep-slate/90 to-deep-slate"></div>
+    </div>
+    
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative z-10 animate-fade-in-up">
+      <div class="inline-block bg-brand-orange/20 text-brand-orange border border-brand-orange/30 px-4 py-1.5 rounded-full text-sm font-bold tracking-wide mb-6 uppercase">
+        Comprehensive Solutions
+      </div>
+      <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">Professional Cleaning & <br/> <span class="text-eco-green">Deep Sanitization</span></h1>
+      <p class="text-xl text-green-100 mb-10 max-w-2xl mx-auto font-medium">Expert handling across steam cleaning, laundromat care, and construction maintenance to protect and elevate your space.</p>
+      
+      <a href="/booking" class="inline-block bg-brand-orange text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-brand-orange-dark transition-all duration-300 shadow-xl shadow-brand-orange/30 magnetic-element">
+        Book a Service
+      </a>
+    </div>
+  </section>
+
+  <!-- Deep Dive Services (Staggered Layout) -->
+  <section class="py-24 bg-clean-gray">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl font-extrabold text-deep-slate mb-4">Our Service Catalog</h2>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">Specialized operational capabilities tailored for residential, commercial, and industrial requirements.</p>
+      </div>
+      
+      <div class="space-y-16 lg:space-y-24">
+        {subServices.map((service, index) => (
+          <div class={`flex flex-col lg:flex-row items-center gap-10 lg:gap-16 ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
+            <!-- Image Side -->
+            <div class="w-full lg:w-1/2 relative">
+              <div class={`absolute inset-0 bg-${service.color} rounded-[2.5rem] transform ${index % 2 === 0 ? '-rotate-3 -translate-x-4' : 'rotate-3 translate-x-4'} opacity-10`}></div>
+              <img src={service.image} alt={service.title} class="relative w-full h-[350px] lg:h-[450px] object-cover rounded-[2.5rem] shadow-xl border-4 border-white z-10" loading="lazy" />
+              
+              <!-- Floating Icon -->
+              <div class={`absolute ${index % 2 === 0 ? '-right-6 -bottom-6' : '-left-6 -bottom-6'} w-20 h-20 bg-white rounded-full shadow-2xl flex items-center justify-center z-20 animate-float`}>
+                <svg class={`w-8 h-8 text-${service.color}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+              </div>
+            </div>
+            
+            <!-- Text Side -->
+            <div class="w-full lg:w-1/2 space-y-6">
+              <div class={`w-12 h-2 bg-${service.color} rounded-full`}></div>
+              <h3 class="text-3xl lg:text-4xl font-bold text-deep-slate">{service.title}</h3>
+              <p class="text-lg text-slate-600 leading-relaxed">{service.description}</p>
+              
+              <ul class="space-y-3 pt-2 pb-4">
+                <li class="flex items-center gap-3 text-slate-700 font-medium">
+                  <svg class="w-5 h-5 text-eco-green shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                  Eco-friendly products used
+                </li>
+                <li class="flex items-center gap-3 text-slate-700 font-medium">
+                  <svg class="w-5 h-5 text-eco-green shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                  Trained professional staff
+                </li>
+              </ul>
+              
+              <a href="/booking" class="inline-flex items-center gap-2 bg-white border-2 border-gray-200 text-deep-slate px-6 py-3 rounded-full font-bold hover:border-brand-orange hover:text-brand-orange transition-all duration-300 shadow-sm magnetic-element">
+                Request Service 
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process / Workflow Timeline (Clean Widget Style) -->
+  <section class="py-24 bg-white relative overflow-hidden">
+    <!-- Decorative Element -->
+    <div class="absolute left-0 top-0 w-full h-1/2 bg-clean-gray -z-10 rounded-b-[4rem]"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl font-extrabold text-deep-slate mb-4">How We Operate</h2>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">A seamless, dependable process engineered to eliminate friction and deliver absolute quality.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <!-- Connecting Line -->
+        <div class="hidden md:block absolute top-12 left-1/6 right-1/6 w-2/3 h-1 bg-gradient-to-r from-brand-orange/20 via-brand-orange to-brand-orange/20 z-0"></div>
+        
+        {processSteps.map((step) => (
+          <div class="relative pt-8 text-center px-6 bg-white rounded-3xl shadow-xl border border-gray-50 pb-10 hover:-translate-y-2 transition-transform duration-300">
+            <div class="w-20 h-20 mx-auto bg-brand-orange text-white rounded-2xl flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-brand-orange/30 mb-8 relative z-10 transform -translate-y-16 border-4 border-white">
+              {step.step}
+            </div>
+            <h3 class="text-2xl font-bold text-deep-slate mb-4 -mt-8">{step.title}</h3>
+            <p class="text-slate-600 leading-relaxed">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>

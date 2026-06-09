@@ -1,11 +1,224 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const services = [
+  {
+    title: "Eco-Friendly Steam Cleaning",
+    description: "Deep sanitization and dirt elimination for homes, offices, and upholstery using eco-safe technology.",
+    icon: `<svg class="w-8 h-8 text-eco-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" /></svg>`,
+  },
+  {
+    title: "Premium Laundromat",
+    description: "Convenient, highly efficient laundry solutions handled with extreme care to protect your fabrics.",
+    icon: `<svg class="w-8 h-8 text-eco-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>`,
+  },
+  {
+    title: "Construction & Outdoor",
+    description: "Expert structural works and well-maintained outdoor spaces executed by certified professionals.",
+    icon: `<svg class="w-8 h-8 text-eco-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>`,
+  }
+];
+
+const features = [
+  {
+    title: "Climate-Optimized Solutions",
+    desc: "Advanced steam and sanitation technology specifically designed to combat tropical humidity, mold, and tough stains in Guyana.",
+    icon: `<svg class="w-6 h-6 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`
+  },
+  {
+    title: "Unmatched Reliability",
+    desc: "We respect your time. Expect on-time arrivals, transparent pricing, and strict quality control on every project.",
+    icon: `<svg class="w-6 h-6 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+  },
+  {
+    title: "International Standards",
+    desc: "Fully trained operators and builders handling your residential or commercial property with world-class care.",
+    icon: `<svg class="w-6 h-6 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>`
+  }
+];
 ---
 
 <Layout>
-	<Welcome />
+  <!-- Hero Section -->
+  <section class="relative min-h-[90vh] flex items-center bg-clean-gray overflow-hidden pt-20">
+    <!-- Organic Background Blob (Reference Image 1 Style) -->
+    <div class="absolute top-0 right-0 w-2/3 h-full bg-eco-green blob-shape opacity-10 -translate-y-1/4 translate-x-1/4"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10 py-20 lg:py-0">
+      <div class="flex flex-col justify-center space-y-8 max-w-2xl animate-fade-in-up">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-eco-green-dark font-bold text-sm w-max shadow-sm border border-green-100">
+          <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+          Guyana's Trusted Cleaning & Construction Partner
+        </div>
+        
+        <h1 class="text-5xl lg:text-7xl font-extrabold text-deep-slate leading-[1.1] tracking-tight">
+          Elevating Guyana's <br/>
+          <span class="text-eco-green">Growing Spaces.</span>
+        </h1>
+        
+        <p class="text-lg text-slate-600 leading-relaxed max-w-xl font-medium">
+          As Guyana rapidly expands, so do your needs. We deliver international-standard eco-friendly cleaning, premium fabric care, and dependable construction services—on time, every time.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <a href="/booking" class="bg-brand-orange text-white px-8 py-4 rounded-full font-bold text-lg text-center hover:bg-brand-orange-dark transition-all duration-300 shadow-xl shadow-brand-orange/30 magnetic-element">
+            Book Online Now
+          </a>
+          <a href="/services" class="bg-white border-2 border-gray-200 text-deep-slate px-8 py-4 rounded-full font-bold text-lg text-center hover:border-eco-green hover:text-eco-green transition-all duration-300 magnetic-element shadow-sm">
+            Explore Services
+          </a>
+        </div>
+      </div>
+      
+      <div class="relative hidden lg:block h-[600px]">
+        <!-- Floating Stat Badge 1 -->
+        <div class="absolute top-12 -left-12 luxury-glass p-5 rounded-2xl z-30 flex items-center gap-4 animate-float shadow-xl">
+          <div class="w-12 h-12 rounded-full bg-brand-orange flex items-center justify-center text-white font-bold text-xl">
+            20+
+          </div>
+          <div>
+            <div class="font-bold text-deep-slate leading-tight">Years</div>
+            <div class="text-sm text-slate-500 font-medium">Experience</div>
+          </div>
+        </div>
+
+        <!-- Floating Stat Badge 2 -->
+        <div class="absolute bottom-20 -right-8 luxury-glass p-5 rounded-2xl z-30 flex items-center gap-4 animate-float-delayed shadow-xl">
+          <div class="w-12 h-12 rounded-full bg-eco-green flex items-center justify-center text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+          </div>
+          <div>
+            <div class="font-bold text-deep-slate leading-tight">100% Quality</div>
+            <div class="text-sm text-slate-500 font-medium">Guaranteed</div>
+          </div>
+        </div>
+
+        <!-- Main Hero Image with curved styling -->
+        <div class="absolute inset-0 bg-eco-green rounded-[3rem] transform rotate-3 scale-105 transition-transform duration-700 hover:rotate-6 opacity-20"></div>
+        <img 
+          src="/heroimage.jpg" 
+          alt="Professional Steam Cleaning Service Team" 
+          class="relative z-20 w-full h-full object-cover rounded-[3rem] shadow-2xl border-4 border-white"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- The Trust Anchor (Core Verticals Grid - Reference Image 3 Style) -->
+  <section class="py-24 bg-deep-slate text-white relative z-20 rounded-[3rem] lg:mx-6 -mt-10 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 max-w-3xl mx-auto">
+        <h2 class="text-4xl font-extrabold mb-4 text-white">Services You Can Depend On</h2>
+        <p class="text-lg text-green-100">Comprehensive solutions engineered for maximum cleanliness, fabric care, and structural integrity.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {services.map((service) => (
+          <div class="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border-b-4 border-transparent hover:border-brand-orange relative overflow-hidden magnetic-element">
+            <div class="w-16 h-16 rounded-2xl bg-eco-green/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+              <Fragment set:html={service.icon} />
+            </div>
+            
+            <h3 class="text-2xl font-bold mb-4 text-deep-slate">{service.title}</h3>
+            <p class="text-slate-500 leading-relaxed mb-8">{service.description}</p>
+            
+            <a href="/services" class="inline-flex items-center gap-2 font-bold text-brand-orange group-hover:text-brand-orange-dark transition-all duration-300">
+              Learn More 
+              <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why SS Green King Inc (The Authority Gap - Reference Image 5 Style) -->
+  <section class="py-24 bg-clean-gray overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        
+        <div class="relative order-2 lg:order-1">
+          <!-- Single Featured Image with Badge -->
+          <div class="relative h-[500px] w-full max-w-md mx-auto lg:max-w-none">
+            <img src="/whychooseus.jpg" alt="Vacuum Cleaning Carpet" class="w-full h-full object-cover rounded-[2.5rem] shadow-2xl border-4 border-white" loading="lazy" />
+            
+            <!-- Floating Badge -->
+            <div class="absolute -bottom-8 -right-4 lg:-right-8 z-30 bg-brand-orange text-white p-6 rounded-full shadow-2xl border-4 border-white text-center animate-float w-32 h-32 flex flex-col justify-center items-center">
+              <span class="text-2xl font-extrabold">500+</span>
+              <span class="text-xs font-semibold uppercase tracking-wider">Clients</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2">
+          <h2 class="text-4xl font-extrabold mb-6">Why Choose SS Green King Inc?</h2>
+          <p class="text-lg text-slate-600 mb-10 leading-relaxed">
+            We don't just provide services; we deliver operational excellence. Our methods eliminate client skepticism through immediate capability and strict quality control.
+          </p>
+          
+          <div class="space-y-6">
+            {features.map((feature) => (
+              <div class="flex items-start gap-4 p-5 rounded-2xl bg-white shadow-sm border border-gray-100 hover:border-eco-green/30 hover:shadow-md transition-all duration-300">
+                <div class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center flex-shrink-0 mt-1">
+                  <Fragment set:html={feature.icon} />
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-deep-slate mb-1">{feature.title}</h4>
+                  <p class="text-slate-500 leading-relaxed text-sm">{feature.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof / Project Showcase (Clean Grid) -->
+  <section class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+        <div class="max-w-2xl">
+          <h2 class="text-4xl font-extrabold mb-4 text-deep-slate">Quality Delivered. See Our Work.</h2>
+          <p class="text-lg text-slate-600">From deep steam cleaning transformations to robust outdoor builds, our results speak for themselves.</p>
+        </div>
+        <a href="/services" class="bg-eco-green/10 text-eco-green-dark px-6 py-3 rounded-full font-bold hover:bg-eco-green hover:text-white transition-colors">View All Projects</a>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Showcase Card 1 -->
+        <div class="group relative rounded-3xl overflow-hidden h-80 cursor-pointer shadow-lg">
+          <img src="/Upholstery_MattressCleaning.jpg" alt="Steam Cleaning Before After" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-slate/90 via-deep-slate/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+            <span class="bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full mb-3 inline-block shadow-md">Steam Cleaning</span>
+            <h3 class="text-2xl font-bold text-white">Upholstery Restoration</h3>
+          </div>
+        </div>
+        
+        <!-- Showcase Card 2 -->
+        <div class="group relative rounded-3xl overflow-hidden h-80 cursor-pointer shadow-lg">
+          <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Laundromat Service" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-slate/90 via-deep-slate/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+            <span class="bg-eco-green text-white text-xs font-bold px-3 py-1 rounded-full mb-3 inline-block shadow-md">Laundromat</span>
+            <h3 class="text-2xl font-bold text-white">Commercial Laundry</h3>
+          </div>
+        </div>
+        
+        <!-- Showcase Card 3 -->
+        <div class="group relative rounded-3xl overflow-hidden h-80 cursor-pointer shadow-lg">
+          <img src="/Outdoor-Maintenance.jpg" alt="Construction Work" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-slate/90 via-deep-slate/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+            <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 inline-block shadow-md">Construction</span>
+            <h3 class="text-2xl font-bold text-white">Outdoor Maintenance</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </Layout>
